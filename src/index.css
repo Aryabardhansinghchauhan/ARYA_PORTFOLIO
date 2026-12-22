@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-obsidian: #04020a;
+    --bg-midnight: #0a0418;
+    --accent-cyan: #00d9ff;
+    --accent-violet: #9d6bff;
+  }
+
+  html {
+    background-color: var(--bg-obsidian);
+    color: #f5f3ff;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  /* Accessible high-contrast focus outlines */
+  :focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Custom sleek scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #060211;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(0, 217, 255, 0.5), rgba(157, 107, 255, 0.6));
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(0, 217, 255, 0.85), rgba(157, 107, 255, 0.9));
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: linear-gradient(
+      145deg,
+      rgba(16, 8, 36, 0.66) 0%,
+      rgba(8, 4, 22, 0.56) 100%
+    );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(157, 107, 255, 0.16);
+    box-shadow:
+      0 24px 60px -24px rgba(0, 0, 0, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-panel-strong {
+    background: linear-gradient(
+      155deg,
+      rgba(18, 9, 42, 0.86) 0%,
+      rgba(7, 3, 18, 0.82) 100%
+    );
+    backdrop-filter: blur(26px);
+    -webkit-backdrop-filter: blur(26px);
+    border: 1px solid rgba(0, 217, 255, 0.22);
+    box-shadow:
+      0 32px 90px -24px rgba(0, 0, 0, 0.95),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .text-gradient-electric {
+    background: linear-gradient(120deg, #ffffff 0%, #7be8ff 42%, #b794ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-cyan {
+    background: linear-gradient(90deg, #00d9ff 0%, #9d6bff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hairline-top {
+    position: relative;
+  }
+
+  .hairline-top::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0, 217, 255, 0.55) 50%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+}
+
+/* Subtle atmospheric film grain overlay */
+.grain-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* CSS fallback aurora when WebGL is unavailable or disabled */
+.aurora-fallback {
+  background:
+    radial-gradient(ellipse 65% 50% at 72% 35%, rgba(0, 217, 255, 0.16), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 24% 65%, rgba(157, 107, 255, 0.18), transparent 68%),
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(76, 29, 149, 0.24), transparent 70%),
+    #04020a;
+}
+
+/* Subtle grid mesh for non-3D fallback */
+.cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 217, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(157, 107, 255, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+}
